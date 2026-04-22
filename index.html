@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumo de API - Posts</title>
+    <style>
+        /* Estilização para deixar visualmente atraente */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        h1 { color: #333; }
+
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #0056b3; }
+
+        #lista {
+            margin-top: 20px;
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        #lista li {
+            background: white;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            border-left: 5px solid #007bff;
+            text-transform: capitalize;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Publicações</h1>
+    <button onclick="buscarDados()">Buscar Dados</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+        async function buscarDados() {
+            const listaElemento = document.getElementById("lista");
+            const url = "https://jsonplaceholder.typicode.com/posts";
+
+            try {
+                // Feedback visual simples
+                listaElemento.innerHTML = "<li>Carregando...</li>";
+
+                const resposta = await fetch(url);
+                const dados = await resposta.json();
+
+                // .join('') remove as vírgulas chatas que o map costuma deixar no HTML
+                listaElemento.innerHTML = dados
+                    .slice(0, 10) // Limitando a 10 para organização visual
+                    .map(item => `<li>${item.title}</li>`)
+                    .join('');
+
+            } catch (erro) {
+                console.error("Erro ao buscar:", erro);
+                listaElemento.innerHTML = "<li>Erro ao carregar os dados.</li>";
+            }
+        }
+    </script>
+
+</body>
+</html>
